@@ -1,0 +1,13 @@
+# Sessions & Storage
+storage/sessions/*
+!storage/sessions/.htaccess
+!storage/sessions/index.html
+storage/rate_limits/*
+!storage/rate_limits/.htaccess
+
+# Local DB Config
+config/database.local.php
+
+# Uploads
+uploads/*
+!uploads/.gitkeep

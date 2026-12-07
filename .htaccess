@@ -1,0 +1,35 @@
+# YOUTHKRA Security & Server Configuration
+
+# Disable Directory Browsing
+Options -Indexes
+
+# Default charset
+AddDefaultCharset UTF-8
+
+# Block access to hidden files and sensitive dotfiles (.git, .env, .htaccess, etc.)
+<FilesMatch "^\.">
+    <IfModule authz_core_module>
+        Require all denied
+    </IfModule>
+    <IfModule !authz_core_module>
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Security HTTP Headers
+<IfModule mod_headers.c>
+    # Prevent MIME type sniffing
+    Header set X-Content-Type-Options "nosniff"
+
+    # Clickjacking protection
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    # Referrer policy for privacy and security
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Cross-site scripting filter
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Custom 404 Error Page (sesuaikan path saat deploy ke root '/' atau subfolder)
+# ErrorDocument 404 /youthkra/404.php
